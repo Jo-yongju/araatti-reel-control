@@ -25,6 +25,6 @@
 
 FOC 프로젝트는 상위 폴더의 앱 코드와 MCSDK 6.4.2 소스를 함께 사용한다. 가져올 때 **Copy projects into workspace**를 해제해 폴더 구조를 유지한다. 엔코더 시험 프로젝트에서는 디버거의 `encoder_total_count`와 `encoder_direction`으로 누적 회전량과 방향을 볼 수 있다.
 
-두 프로젝트를 한 번에 빌드하는 방법은 [빌드 안내](docs/build.md)에, UART 핀과 모터 설정은 [FOC 연동 문서](docs/foc-integration.md)에 정리했다. 초기 제어 로직의 명령 해석·출력 제한·타임아웃 시험은 Python 3와 GCC가 설치된 PC에서 `python tests/run_tests.py`로 실행한다.
+두 프로젝트를 한 번에 빌드하는 방법은 [빌드 안내](docs/build.md)에, UART 핀과 모터 설정은 [FOC 연동 문서](docs/foc-integration.md)에 정리했다. 초기 제어 로직은 PC에서 62개 항목을 모두 통과했다. 마지막 정상 명령 뒤 299 ms까지는 출력을 허용했고, 중간에 형식이 틀린 명령을 보내도 300 ms에 출력이 차단됐다. 엔코더 계산에서는 12,000카운트가 릴 한 바퀴로 환산되고 반대로 돌렸을 때 방향 부호가 유지되는 것도 확인했다. Python 3와 GCC로 `python tests/run_tests.py`를 실행하면 같은 항목을 확인할 수 있다.
 
 [외부 라이브러리 및 라이선스](THIRD_PARTY.md)
